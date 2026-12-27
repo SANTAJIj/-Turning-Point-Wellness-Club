@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#174832"><meta name="description" content="Turning Point Wellness Club customer and admin app">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>Turning Point Wellness Club</title>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><span class="brandmark">TP</span><span><b>TURNING POINT</b><small>WELLNESS CLUB</small></span></a>
+  <div class="top-actions"><button id="langBtn" class="ghost" type="button">EN</button><button id="logoutBtn" class="ghost hidden" type="button">बाहेर पडा</button></div>
+</header>
+<main>
+<section id="login" class="screen active">
+  <div class="hero"><span class="eyebrow">TURNING POINT WELLNESS CLUB</span><h1>निरोगी आयुष्याकडे<br>एक नवे पाऊल!</h1><p>तुमच्या फिटनेस आणि आरोग्यदायी सवयींच्या प्रवासासाठी स्वागत आहे.</p></div>
+  <div class="panel"><h2>मोबाइल नंबरने लॉगिन करा</h2><label for="phone">मोबाइल नंबर</label><div class="phone"><span>+91</span><input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकी नंबर"></div>
+  <div id="recaptcha-container"></div><button class="primary" id="sendOtp" type="button">पुढे जा</button><p class="hint" id="loginStatus">Firebase OTP वापरले जाईल. SMS शुल्क/मर्यादा लागू होऊ शकतात.</p><p class="tiny">OTP पडताळणीशिवाय खाते उघडणार नाही.</p></div>
+</section>
+<section id="otp" class="screen"><div class="panel centered"><div class="symbol">✉</div><h1>OTP Verification</h1><p>+91 <b id="shownPhone"></b></p><label for="otpCode">6 अंकी OTP टाका</label><input id="otpCode" class="otp" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••"><p class="hint" id="otpStatus">तुमच्या मोबाइलवर आलेला OTP टाका.</p><button class="primary" id="verifyOtp" type="button">OTP पडताळा</button><button class="link" data-go="login" type="button">नंबर बदला</button></div></section>
+<section id="register" class="screen"><div class="panel"><span class="eyebrow">NEW MEMBER</span><h1>ग्राहक नोंदणी</h1><label for="custName">पूर्ण नाव</label><input id="custName" autocomplete="name" placeholder="तुमचे नाव"><label for="custCity">शहर</label><input id="custCity" value="Ichalkaranji"><label for="service">तुम्हाला कोणती सेवा हवी आहे?</label><select id="service"><option>वजन व्यवस्थापन</option><option>फिटनेस मार्गदर्शन</option><option>न्यूट्रिशन मार्गदर्शन</option><option>स्किन केअर</option><option>ऑनलाइन वर्कआउट</option><option>इतर</option></select><label class="consent"><input id="consent" type="checkbox"> मला Turning Point कडून बुकिंग/सेवा अपडेट्स मिळण्यास संमती आहे.</label><button class="primary" id="saveProfile" type="button">नोंदणी पूर्ण करा</button><p class="hint" id="registerMsg">तुमची माहिती सेवा आणि बुकिंग व्यवस्थापनासाठी वापरली जाईल.</p></div></section>
+<section id="customer" class="screen">
+  <div class="welcome"><div><span class="eyebrow">WELCOME BACK</span><h1>नमस्कार, <span id="welcomeName">मित्रा</span>! 👋</h1><p>आज स्वतःसाठी एक चांगली सवय निवडा.</p></div><div class="avatar">TP</div></div>
+  <div class="sectionhead"><h2>तुमच्यासाठी सेवा</h2><span>OUR SERVICES</span></div>
+  <div class="tiles">
+    <article class="tile"><div class="tileicon">⚖️</div><b>वजन व्यवस्थापन</b><small>Weight Management</small></article>
+    <article class="tile"><div class="tileicon">🏃</div><b>फिटनेस मार्गदर्शन</b><small>Fitness Guidance</small></article>
+    <article class="tile"><div class="tileicon">🥗</div><b>न्यूट्रिशन टिप्स</b><small>Nutrition Tips</small></article>
+    <article class="tile"><div class="tileicon">✨</div><b>स्किन केअर</b><small>Skin Care</small></article>
+    <article class="tile"><div class="tileicon">💻</div><b>ऑनलाइन वर्कआउट</b><small>Online Workout</small></article>
+    <article class="tile"><div class="tileicon">📅</div><b>अपॉइंटमेंट</b><small>Book Appointment</small></article>
+  </div>
+  <div class="tip"><span class="eyebrow">TODAY'S WELLNESS TIP</span><h2>लहान ब्रेक, हलकी हालचाल 🚶</h2><p>दीर्घकाळ बसून काम करत असाल तर वेळोवेळी उठून थोडे चाला आणि हलके स्ट्रेचिंग करा.</p></div>
+  <div class="panel"><h2>अपॉइंटमेंट बुक करा</h2><label for="bookingService">सेवा निवडा</label><select id="bookingService"><option>वजन व्यवस्थापन सल्ला</option><option>फिटनेस मार्गदर्शन</option><option>न्यूट्रिशन मार्गदर्शन</option><option>स्किन केअर</option><option>ऑनलाइन वर्कआउट</option></select><label for="bookingDate">तारीख</label><input id="bookingDate" type="date"><label for="bookingNote">अतिरिक्त माहिती (ऐच्छिक)</label><textarea id="bookingNote" rows="2" placeholder="तुमची सोय / प्रश्न"></textarea><button class="primary" id="book" type="button">बुकिंग विनंती पाठवा</button><p id="bookingMsg" class="hint"></p></div>
+  <div class="panel"><h2>माझी बुकिंग</h2><div id="myBookings" class="empty">बुकिंग लोड होत आहेत…</div></div>
+  <div class="panel"><h2>नवीन माहिती / पोस्ट</h2><div id="customerPosts" class="empty">पोस्ट लोड होत आहेत…</div></div>
+  <button class="adminSwitch hidden" id="toAdmin" type="button">⚙ Admin Dashboard</button>
+</section>
+<section id="admin" class="screen">
+  <div class="welcome"><div><span class="eyebrow">OWNER / STAFF ACCESS</span><h1>Admin Dashboard</h1><p>Turning Point Wellness Club</p></div><div class="avatar">TP</div></div>
+  <div class="stats"><div><b id="memberCount">0</b><small>ग्राहक</small></div><div><b id="bookingCount">0</b><small>बुकिंग</small></div><div><b id="postCount">0</b><small>पोस्ट</small></div></div>
+  <div class="panel"><h2>नवीन पोस्ट / माहिती</h2><label for="postTitle">पोस्टचे शीर्षक</label><input id="postTitle" placeholder="उदा. आजची हेल्दी टिप"><label for="postBody">माहिती</label><textarea id="postBody" placeholder="पोस्टचा मजकूर लिहा"></textarea><button class="primary" id="publish" type="button">पोस्ट प्रकाशित करा</button><p class="hint" id="postMsg"></p></div>
+  <div class="panel"><h2>ग्राहकांच्या बुकिंग विनंत्या</h2><div id="bookingList" class="empty">बुकिंग लोड होत आहेत…</div></div>
+  <div class="panel"><h2>नोंदणीकृत ग्राहक</h2><div id="memberList" class="empty">ग्राहक लोड होत आहेत…</div></div>
+  <button class="adminSwitch" id="backCustomer" type="button">← Customer Dashboard</button>
+</section>
+</main>
+<nav id="bottomNav" class="bottom hidden"><button data-go="customer" type="button">⌂<small>Home</small></button><button data-scroll="services" type="button">♡<small>Services</small></button><button data-scroll="booking" type="button">▣<small>Bookings</small></button></nav>
+<footer>TURNING POINT WELLNESS CLUB <span>•</span> ICHALKARANJI</footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script><script src="app.js"></script>
+</body></html>
